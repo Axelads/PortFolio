@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Rend les images de partage 1200×630 (Open Graph / Twitter) dans public/images/partage/ :
-//   - axel-gregoire-1200x630.png : le site (portrait, nom, métier, pile)
+//   - axel-gregoire-v2-1200x630.png : le site (portrait, nom, métier, pile). Nouveau nom à chaque nouveau portrait
+//     (v2 le 13/12/2026) : WhatsApp, LinkedIn et Facebook gardent l'image en cache tant que son adresse ne change pas.
 //   - blog-<catégorie>-1200x630.png : une par catégorie du blog, dégradé et glyphe de .article-cover (pages/_blog.scss)
 // Gabarits HTML dans scripts/images-partage/, capturés par Chrome headless (puppeteer, déjà en devDependency).
 //   node scripts/generer-images-partage.mjs
@@ -44,7 +45,7 @@ try {
     console.log(`✓ ${fichier} (${Math.round(fs.statSync(path.join(SORTIE, fichier)).size / 1024)} Ko)`);
   };
 
-  await capturer(fs.readFileSync(path.join(GABARITS, 'site.html'), 'utf8'), 'axel-gregoire-1200x630.png');
+  await capturer(fs.readFileSync(path.join(GABARITS, 'site.html'), 'utf8'), 'axel-gregoire-v2-1200x630.png');
   const gabaritBlog = fs.readFileSync(path.join(GABARITS, 'blog.html'), 'utf8');
   for (const [id, c] of Object.entries(CATEGORIES)) {
     const html = gabaritBlog.replaceAll('{{LABEL}}', c.label).replaceAll('{{GLYPH}}', c.glyph).replaceAll('{{GRADIENT}}', c.gradient);

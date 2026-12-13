@@ -23,7 +23,7 @@ const BUILD = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', p
 const PAGES_DIR = path.join(BUILD, 'pages');
 const SITE = 'https://axelgregoire.fr';
 const POCKETBASE = (process.env.REACT_APP_POCKETBASE_URL || 'https://coastal-abagail-axelads-a874777e.koyeb.app').replace(/\/+$/, '');
-const IMAGE_SITE = `${SITE}/images/partage/axel-gregoire-1200x630.png`;
+const IMAGE_SITE = `${SITE}/images/partage/axel-gregoire-v2-1200x630.png`;
 const CATEGORIES = { ia: 'IA', javascript: 'JavaScript', react: 'React', css: 'CSS', outils: 'Outils' };
 
 // Pages statiques — miroir des <Seo> de src/pages/*.js

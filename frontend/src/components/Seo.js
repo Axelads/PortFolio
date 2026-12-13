@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
 export const SITE_URL = 'https://axelgregoire.fr';
-export const IMAGE_PARTAGE = `${SITE_URL}/images/partage/axel-gregoire-1200x630.png`;
+export const IMAGE_PARTAGE = `${SITE_URL}/images/partage/axel-gregoire-v2-1200x630.png`;
 
 // Image de partage 1200×630 d'un article selon sa catégorie (rendues par scripts/generer-images-partage.mjs).
 export const imagePartageBlog = (category) =>
