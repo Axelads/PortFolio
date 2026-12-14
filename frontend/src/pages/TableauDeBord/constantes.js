@@ -3,12 +3,15 @@
 // mot de passe + code reçu par e-mail, session vérifiée côté serveur à chaque requête.
 export const ROUTE_TABLEAU_DE_BORD = '/projet-ensemble-protege';
 
-// Sous-adresses : la vue d'ensemble à la racine, les pages Sécurité, Signatures et Documents, puis une fiche par projet (slug).
+// Sous-adresses : la vue d'ensemble à la racine, les pages Sécurité, Signatures, Documents et Clients (avec une fiche
+// par client sous clients/<slug>), puis une fiche par projet (slug). « clients » est réservé : aucun projet ne s'appelle ainsi.
 export const CHEMINS = {
   vue: ROUTE_TABLEAU_DE_BORD,
   securite: `${ROUTE_TABLEAU_DE_BORD}/securite`,
   signatures: `${ROUTE_TABLEAU_DE_BORD}/signatures`,
   documents: `${ROUTE_TABLEAU_DE_BORD}/documents`,
+  clients: `${ROUTE_TABLEAU_DE_BORD}/clients`,
+  client: (slug) => `${ROUTE_TABLEAU_DE_BORD}/clients/${slug}`,
   fiche: (slug) => `${ROUTE_TABLEAU_DE_BORD}/${slug}`,
 };
 

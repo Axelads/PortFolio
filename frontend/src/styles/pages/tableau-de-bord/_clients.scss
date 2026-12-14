@@ -1,0 +1,939 @@
+@use 'outils' as *;
+
+// Onglet « Clients » (maquette Figma, page « Clients ») : vue d'ensemble, fiche client et fenêtres.
+// Motion d'après le cadre « Motion de l'onglet Clients » : jetons de la collection Mouvement, transform et opacity
+// seulement, fondus de 160 ms sous prefers-reduced-motion.
+
+// ─────────────── Tuile du client (initiale sur sa couleur) ───────────────
+.tdb-tuile-client {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--taille, 40px);
+  height: var(--taille, 40px);
+  border-radius: calc(var(--taille, 40px) * 0.28);
+  background: oklch(0.52 0.11 var(--teinte, 150));
+  color: #fff;
+  font: 600 calc(var(--taille, 40px) * 0.42) / 1 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+// ─────────────── Frise : un segment par étape ───────────────
+.tdb-frise {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+
+  &__segment {
+    position: relative;
+    width: 36px;
+    height: 4px;
+    overflow: hidden;
+    border-radius: var(--tdb-rayon-pilule);
+    background: var(--tdb-fond-verre-fort);
+
+    // Remplissage de gauche à droite quand une étape change d'état (480 ms, duree/entree).
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--tdb-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--tdb-duree-entree) var(--tdb-courbe-sortie), background-color var(--tdb-duree-rapide) ease;
+    }
+    &--fait::after {
+      transform: scaleX(1);
+    }
+    &--en_cours::after {
+      transform: scaleX(1);
+      background: var(--tdb-accent-2);
+    }
+  }
+}
+
+// ─────────────── Puce : point de couleur + texte ───────────────
+.tdb-puce {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tdb-espace-2);
+  max-width: 100%;
+  padding: 6px 12px;
+  border: 1px solid var(--tdb-bordure-discrete);
+  border-radius: var(--tdb-rayon-pilule);
+  background: var(--tdb-fond-champ);
+  @include texte-petit;
+  color: var(--tdb-texte);
+
+  &__point {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--tdb-inconnu);
+  }
+  &--accent &__point { background: var(--tdb-accent); }
+  &--en-ligne &__point { background: var(--tdb-en-ligne); }
+  &--alerte &__point { background: var(--tdb-alerte); }
+  &--panne &__point { background: var(--tdb-panne); }
+}
+
+// ─────────────── Vue d'ensemble ───────────────
+.tdb-clients {
+  &__liste {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tdb-espace-4);
+    min-width: 0;
+  }
+  &__message {
+    padding: var(--tdb-espace-3) var(--tdb-espace-4);
+    border-radius: var(--tdb-rayon-moyen);
+    background: var(--tdb-voile-accent);
+    color: var(--tdb-texte);
+    @include texte-petit;
+    animation: tdb-fondu var(--tdb-duree-rapide) ease;
+  }
+  &__periode {
+    @include texte-petit;
+    color: var(--tdb-texte-2);
+  }
+  &__relances {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    .tdb-bouton {
+      height: auto;
+      min-height: 40px;
+      padding-block: var(--tdb-espace-2);
+      white-space: normal;
+      text-align: left;
+    }
+  }
+
+  .tdb-indicateurs > .tdb-indicateur {
+    @include entree(translateY(14px));
+  }
+}
+
+// Carte client (Clients/Carte client)
+.tdb-client {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--tdb-espace-4);
+  padding: var(--tdb-espace-6);
+  color: inherit;
+  text-decoration: none;
+  transition: transform var(--tdb-duree-rapide) var(--tdb-courbe-sortie), border-color var(--tdb-duree-rapide) ease;
+  @include verre;
+  @include entree(translateY(14px), 120ms);
+  @include focus-visible;
+  @include survol {
+    transform: translateY(-2px);
+  }
+
+  &--agir {
+    border-color: var(--tdb-accent);
+  }
+
+  // Réponse reçue : la carte s'allume une fois (halo en pseudo-élément), et pousse à 1,01 puis revient.
+  // Le liseré ne bouge pas ; `scale` se compose avec le transform de l'entrée et du survol.
+  &--recu {
+    animation:
+      tdb-entree var(--tdb-duree-entree) var(--tdb-courbe-sortie) backwards,
+      tdb-client-pousse var(--tdb-duree-signature) var(--tdb-courbe-sortie) 650ms;
+    animation-delay: calc(120ms + var(--i, 0) * var(--tdb-decalage-cascade)), calc(650ms + var(--i, 0) * var(--tdb-decalage-cascade));
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      box-shadow: 0 0 0 1px var(--tdb-en-ligne), var(--tdb-lueur-accent);
+      opacity: 0;
+      pointer-events: none;
+      animation: tdb-client-halo var(--tdb-duree-signature) var(--tdb-courbe-sortie) calc(650ms + var(--i, 0) * var(--tdb-decalage-cascade));
+    }
+  }
+
+  &__tete {
+    display: flex;
+    align-items: center;
+    gap: var(--tdb-espace-3);
+
+    .tdb-badge {
+      margin-left: auto;
+      transition: background-color var(--tdb-duree-rapide) ease, color var(--tdb-duree-rapide) ease;
+    }
+  }
+  &__noms {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  &__nom {
+    @include titre-carte;
+  }
+  &__type {
+    @include texte-petit;
+    color: var(--tdb-texte-2);
+  }
+  &__avancement {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--tdb-espace-2) var(--tdb-espace-4);
+    @include texte-petit;
+    color: var(--tdb-texte-2);
+  }
+  &__personnes {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+  &__puces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tdb-espace-2);
+  }
+
+  @include mobile {
+    padding: var(--tdb-espace-5);
+
+    &__personnes {
+      margin-left: 0;
+    }
+  }
+}
+
+@keyframes tdb-client-pousse {
+  50% {
+    scale: 1.01;
+  }
+}
+@keyframes tdb-client-halo {
+  50% {
+    opacity: 1;
+  }
+}
+
+// ─────────────── Fiche client ───────────────
+.tdb-fiche-client {
+  &__personnes {
+    display: flex;
+    flex: 0 1 440px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--tdb-espace-2);
+    min-width: 0;
+
+    > .tdb-liste {
+      align-self: stretch;
+    }
+    animation: tdb-entree 360ms var(--tdb-courbe-sortie) 500ms backwards;
+    --tdb-depart: translateX(12px);
+  }
+  &__corps {
+    display: grid;
+    gap: var(--tdb-espace-6);
+    align-items: start;
+
+    @include bureau {
+      grid-template-columns: minmax(0, 1fr) 480px;
+    }
+  }
+  &__principal {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tdb-espace-6);
+    min-width: 0;
+
+    > .tdb-panneau {
+      @include entree(translateY(14px), 300ms);
+    }
+  }
+
+  .tdb-fiche__heros {
+    @include mobile {
+      .tdb-tuile-client {
+        --taille: 56px !important;
+      }
+    }
+  }
+}
+
+.tdb-panneau__aide {
+  margin-top: -6px;
+  @include texte-petit;
+  color: var(--tdb-texte-2);
+}
+.tdb-panneau__pied {
+  align-self: flex-start;
+}
+
+// Personne (Clients/Personne)
+.tdb-personne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tdb-espace-1) var(--tdb-espace-3);
+  min-width: 0;
+
+  > .tdb-ligne__textes {
+    flex: 1 1 200px;
+  }
+
+  &__initiale {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--tdb-fond-champ);
+    border: 1px solid var(--tdb-bordure-discrete);
+    @include texte-bouton;
+  }
+  &__etat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    @include texte-petit;
+    color: var(--tdb-texte-2);
+  }
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tdb-espace-1);
+    margin-left: 32px;
+  }
+  &__desactiver {
+    color: var(--tdb-texte-2);
+  }
+  &--desactivee .tdb-ligne__titre {
+    color: var(--tdb-texte-2);
+  }
+
+}
+
+// Demande (Clients/Demande)
+.tdb-demande {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tdb-espace-3);
+  padding: var(--tdb-espace-4);
+  border: 1px solid var(--tdb-bordure-discrete);
+  border-radius: var(--tdb-rayon-carte);
+  background: var(--tdb-fond-verre);
+  transition: transform var(--tdb-duree-rapide) var(--tdb-courbe-sortie);
+  @include survol {
+    transform: translateY(-2px);
+  }
+
+  &--retard {
+    border-color: var(--tdb-panne);
+    background: color-mix(in srgb, var(--tdb-voile-panne) 45%, transparent);
+  }
+  &--annulee {
+    opacity: 0.6;
+  }
+
+  &__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--tdb-espace-3);
+  }
+  &__icone {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--tdb-rayon-petit);
+    background: var(--tdb-fond-champ);
+    color: var(--tdb-texte);
+  }
+  &--retard &__icone {
+    color: var(--tdb-panne);
+  }
+  &--remplie &__icone {
+    color: var(--tdb-en-ligne);
+  }
+  &__textes {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 180px;
+  }
+  &__titre {
+    @include titre-carte;
+    font-size: 16px;
+  }
+  &__meta {
+    @include texte-petit;
+    color: var(--tdb-texte-2);
+  }
+  &__actions {
+    display: flex;
+    gap: var(--tdb-espace-1);
+  }
+  &__reponse {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tdb-espace-2);
+    padding: var(--tdb-espace-4);
+    border-radius: var(--tdb-rayon-moyen);
+    background: var(--tdb-fond-champ);
+  }
+  &__qui {
+    @include texte-petit;
+    color: var(--tdb-texte-2);
+  }
+  &__texte {
+    @include texte-corps;
+    color: var(--tdb-texte);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  &__lien {
+    color: var(--tdb-accent);
+  }
+  &__liste {
+    margin: 0;
+    padding-left: 1.2em;
+    @include texte-corps;
+
+    li + li {
+      margin-top: 2px;
+    }
+  }
+  &__fichiers {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  &__fichier {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--tdb-espace-2);
+    padding: 6px 0;
+    color: var(--tdb-texte);
+    @include texte-corps;
+    text-align: left;
+    @include focus-visible;
+    @include survol {
+      color: var(--tdb-accent);
+    }
+  }
+  &__taille {
+    color: var(--tdb-texte-2);
+    @include texte-petit;
+  }
+}
+
+// Journal du projet (Clients/Entrée de journal)
+.tdb-journal-client {
+  gap: var(--tdb-espace-1);
+
+  &__formulaire {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tdb-espace-3);
+    padding: var(--tdb-espace-4);
+    border-radius: var(--tdb-rayon-carte);
+    background: var(--tdb-fond-champ);
+  }
+  &__champs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--tdb-espace-3);
+
+    > .tdb-champ {
+      flex: 1 1 180px;
+    }
+    > .tdb-bouton {
+      height: 48px;
+    }
+  }
+  &__texte-champ {
+    flex-grow: 3 !important;
+  }
+
+  &__entree {
+    display: flex;
+    align-items: center;
+    gap: var(--tdb-espace-3);
+    padding: 10px 0;
+
+    // Nouvelle ligne : elle descend de 8 px en fondu ; les suivantes glissent dessous (FLIP, FicheClient.js).
+    &.tdb-journal-client__entree--nouvelle {
+      animation: tdb-entree var(--tdb-duree-standard) var(--tdb-courbe-sortie);
+      --tdb-depart: translateY(-8px);
+    }
+  }
+  &__repere {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+  }
+  &__entree--fait &__repere {
+    background: var(--tdb-accent);
+    color: var(--tdb-bouton-texte);
+  }
+  &__entree--prevu &__repere {
+    border: 1.5px dashed var(--tdb-accent-2);
+  }
+  &__texte {
+    @include texte-corps;
+    color: var(--tdb-texte);
+  }
+  &__retirer {
+    width: 32px;
+    height: 32px;
+    color: var(--tdb-texte-2);
+    opacity: 0.6;
+    transition: opacity var(--tdb-duree-rapide) ease;
+
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
+  &__entree:hover &__retirer {
+    opacity: 1;
+  }
+}
+
+// Étape (Clients/Étape) : un clic sur la pilule fait tourner l'état.
+.tdb-etape-client {
+  display: flex;
+  align-items: center;
+  gap: var(--tdb-espace-3);
+  padding: 6px 0;
+
+  &__repere {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid var(--tdb-bordure-verre);
+    transition: background-color var(--tdb-duree-rapide) ease, border-color var(--tdb-duree-rapide) ease;
+  }
+  &--fait &__repere {
+    background: var(--tdb-accent);
+    border-color: var(--tdb-accent);
+    color: var(--tdb-bouton-texte);
+  }
+  &--en_cours &__repere {
+    border-color: var(--tdb-accent);
+    box-shadow: inset 0 0 0 4px var(--tdb-fond-champ), inset 0 0 0 10px var(--tdb-accent);
+  }
+  &__textes {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    text-align: left;
+    border-radius: var(--tdb-rayon-petit);
+    @include focus-visible;
+  }
+  &__titre {
+    @include titre-carte;
+    font-size: 16px;
+  }
+  &--a_venir &__titre {
+    color: var(--tdb-texte-2);
+  }
+}
+
+.tdb-etat-pilule {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--tdb-bordure-discrete);
+  border-radius: var(--tdb-rayon-pilule);
+  background: var(--tdb-fond-champ);
+  @include texte-petit;
+  color: var(--tdb-texte);
+  transition: transform var(--tdb-duree-instant) var(--tdb-courbe-sortie), border-color var(--tdb-duree-rapide) ease;
+  @include focus-visible;
+  @include survol {
+    border-color: var(--tdb-bordure-verre);
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .tdb-pastille {
+    transition: background-color var(--tdb-duree-rapide) ease;
+  }
+}
+
+// Ligne d'accès (Clients/Ligne d'accès)
+.tdb-acces-client {
+  display: flex;
+  align-items: center;
+  gap: var(--tdb-espace-3);
+  padding: 6px 0;
+
+  &__initiale {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--tdb-rayon-petit);
+    background: var(--tdb-fond-champ);
+    @include texte-bouton;
+  }
+  &__etat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  &__choix {
+    appearance: none;
+    padding: 6px 22px 6px 4px;
+    border: 0;
+    border-radius: var(--tdb-rayon-petit);
+    background-color: transparent;
+    background-image: linear-gradient(45deg, transparent 50%, var(--tdb-texte-2) 50%), linear-gradient(135deg, var(--tdb-texte-2) 50%, transparent 50%);
+    background-position: calc(100% - 11px) 55%, calc(100% - 6px) 55%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    @include texte-petit;
+    color: var(--tdb-texte);
+    cursor: pointer;
+    @include focus-visible;
+
+    option {
+      background: var(--tdb-fond-page);
+      color: var(--tdb-texte);
+    }
+  }
+}
+
+// Publication (Clients/Ligne de publication)
+.tdb-publication {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tdb-espace-2);
+  padding: var(--tdb-espace-2) 0;
+
+  &__tete {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--tdb-espace-3);
+
+    .tdb-badge {
+      flex: none;
+    }
+  }
+  &__extrait {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    @include texte-corps;
+    color: var(--tdb-texte);
+  }
+  &__commentaire {
+    padding: var(--tdb-espace-2) var(--tdb-espace-3);
+    border-radius: var(--tdb-rayon-moyen);
+    background: var(--tdb-voile-alerte);
+    color: var(--tdb-texte);
+    @include texte-petit;
+  }
+  &__action {
+    align-self: flex-start;
+  }
+}
+
+// ─────────────── Fenêtres (<dialog> natif) ───────────────
+.tdb-fenetre {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  padding: 28px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--tdb-bordure-verre);
+  border-radius: var(--tdb-rayon-panneau);
+  // Opaque : le verre laisserait lire la fiche derrière la fenêtre.
+  background: linear-gradient(var(--tdb-fond-verre-fort), var(--tdb-fond-verre-fort)), var(--tdb-fond-page);
+  color: var(--tdb-texte);
+  box-shadow: var(--tdb-ombre-carte);
+
+  // Fermeture : 160 ms (duree/rapide).
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: var(--tdb-duree-rapide);
+  transition-timing-function: ease;
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(8px) scale(0.96);
+  }
+
+  &[open] {
+    opacity: 1;
+    transition-duration: var(--tdb-duree-standard);
+    transition-timing-function: var(--tdb-courbe-sortie);
+
+    @starting-style {
+      opacity: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      transform: none;
+
+      @starting-style {
+        transform: translateY(8px) scale(0.96);
+      }
+    }
+  }
+
+  &--large {
+    width: min(620px, calc(100vw - 32px));
+  }
+
+  &::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(4, 7, 18, 0);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    transition-property: background-color, display, overlay;
+    transition-duration: var(--tdb-duree-standard);
+    transition-behavior: allow-discrete;
+  }
+  &[open]::backdrop {
+    background: rgba(4, 7, 18, 0.5);
+
+    @starting-style {
+      background: rgba(4, 7, 18, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: var(--tdb-duree-rapide);
+  }
+
+  &__titre {
+    margin-bottom: 4px;
+    @include titre-section;
+  }
+  &__sous {
+    margin-bottom: var(--tdb-espace-5);
+    @include texte-petit;
+    color: var(--tdb-texte-2);
+  }
+  &__formulaire {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tdb-espace-5);
+  }
+  &__zone {
+    height: auto;
+    min-height: 88px;
+    padding-block: var(--tdb-espace-3);
+    resize: vertical;
+  }
+  &__aide {
+    @include texte-petit;
+    color: var(--tdb-texte-2);
+  }
+  &__bascule {
+    display: flex;
+    align-items: center;
+    gap: var(--tdb-espace-4);
+
+  }
+  // « Ajouter depuis le coffre » : un bouton radio natif par document, la ligne entière est cliquable.
+  &__choix {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tdb-espace-3);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    legend {
+      margin-bottom: var(--tdb-espace-3);
+      padding: 0;
+    }
+  }
+  &__option {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--tdb-espace-3);
+    padding: var(--tdb-espace-3) var(--tdb-espace-4);
+    border: 1px solid var(--tdb-bordure-discrete);
+    border-radius: var(--tdb-rayon-moyen);
+    background: var(--tdb-fond-champ);
+    cursor: pointer;
+    transition: border-color var(--tdb-duree-rapide) ease;
+
+    input {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      accent-color: var(--tdb-accent);
+    }
+    &:has(input:checked) {
+      border-color: var(--tdb-accent);
+    }
+    &:has(input:focus-visible) {
+      outline: 2px solid var(--tdb-accent);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        border-color: var(--tdb-bordure-verre);
+      }
+      &:has(input:checked):hover {
+        border-color: var(--tdb-accent);
+      }
+    }
+  }
+  // Même mise à l'échelle que l'interrupteur de la connexion (cadre de 125 × 44 px).
+  &__interrupteur {
+    display: flex;
+    flex: none;
+    align-items: center;
+    width: 125px;
+    height: 44px;
+
+    .interrupteur-glissant {
+      gap: 28px;
+      transform: scale(0.34);
+      transform-origin: 0 50%;
+    }
+  }
+  &__apercu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tdb-espace-3);
+    padding: var(--tdb-espace-5);
+    border-radius: var(--tdb-rayon-carte);
+    // Aperçu aux couleurs claires de l'espace client, quel que soit le thème du tableau de bord.
+    background: #f6f9fc;
+    color: #0b1124;
+    @include texte-petit;
+
+    p {
+      color: #4b5563;
+      white-space: pre-wrap;
+    }
+  }
+  &__apercu-tete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tdb-espace-3);
+    font: 600 16px / 1.4 'Inter', system-ui, sans-serif;
+  }
+  &__apercu-date {
+    flex: none;
+    padding: 3px 10px;
+    border-radius: var(--tdb-rayon-pilule);
+    background: #fbe9dc;
+    color: #b45309;
+    font-size: 13px;
+  }
+  &__apercu-bouton {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    border-radius: var(--tdb-rayon-moyen);
+    background: #0b1124;
+    color: #fff;
+    font: 600 15px / 1 'Inter', system-ui, sans-serif;
+    // Le libellé change avec le type de réponse : fondu enchaîné de 160 ms (duree/rapide).
+    animation: tdb-fondu var(--tdb-duree-rapide) ease;
+  }
+  &__texte {
+    @include texte-corps;
+  }
+  &__alerte {
+    padding: var(--tdb-espace-3) var(--tdb-espace-4);
+    border-radius: var(--tdb-rayon-moyen);
+    background: var(--tdb-voile-alerte);
+    color: var(--tdb-texte);
+    @include texte-petit;
+  }
+  &__erreur {
+    padding: var(--tdb-espace-3) var(--tdb-espace-4);
+    border-radius: var(--tdb-rayon-moyen);
+    background: var(--tdb-voile-panne);
+    color: var(--tdb-panne);
+    @include texte-petit;
+  }
+  &__pied {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--tdb-espace-2);
+  }
+  &__danger {
+    margin-right: auto;
+    color: var(--tdb-panne);
+  }
+
+  @include mobile {
+    padding: var(--tdb-espace-5);
+  }
+}
+
+// ─────────────── Carte client → fiche : la carte devient le héros (240 ms, courbe/deplacement) ───────────────
+@supports (view-transition-name: none) {
+  ::view-transition-group(tdb-client) {
+    animation-duration: var(--tdb-duree-standard);
+    animation-timing-function: var(--tdb-courbe-deplacement);
+  }
+}
+
+// ─────────────── Mouvement réduit : des fondus seulement ───────────────
+@media (prefers-reduced-motion: reduce) {
+  .tdb-client,
+  .tdb-demande {
+    transition-property: border-color, opacity;
+  }
+  .tdb-client--recu {
+    animation: tdb-fondu var(--tdb-duree-rapide) ease;
+
+    &::after {
+      animation: none;
+    }
+  }
+  .tdb-frise__segment::after {
+    transition-duration: var(--tdb-duree-rapide);
+  }
+  .tdb-journal-client__entree.tdb-journal-client__entree--nouvelle {
+    animation: tdb-fondu var(--tdb-duree-rapide) ease;
+  }
+}
+
+// Bouton de relance une fois la relance tentée : libellé écrit en clair, en fondu (160 ms), lisible même désactivé.
+.tdb-bouton--fait,
+.tdb-bouton--fait:disabled {
+  color: var(--tdb-texte-2);
+  opacity: 1;
+  cursor: default;
+  animation: tdb-fondu var(--tdb-duree-rapide) ease;
+}

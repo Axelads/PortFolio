@@ -4,8 +4,10 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useClientApi } from './api';
 import { BarreMobile, EnTete } from './composants/EnTete';
 import { CHEMINS, ROUTE_TABLEAU_DE_BORD } from './constantes';
+import Clients from './ecrans/Clients';
 import Connexion from './ecrans/Connexion';
 import Documents from './ecrans/Documents';
+import FicheClient from './ecrans/FicheClient';
 import FicheProjet from './ecrans/FicheProjet';
 import Securite from './ecrans/Securite';
 import Signatures from './ecrans/Signatures';
@@ -45,7 +47,15 @@ const TableauDeBord = () => {
   const finDeRendu = useRef(null);
 
   const sousChemin = pathname.slice(ROUTE_TABLEAU_DE_BORD.length).replace(/^\/+|\/+$/g, '');
-  const ecran = sousChemin === '' ? 'vue' : ['securite', 'signatures', 'documents'].includes(sousChemin) ? sousChemin : 'fiche';
+  // « clients » et « clients/<slug> » sont réservés à l'onglet Clients ; tout autre sous-chemin est une fiche projet.
+  const ficheClient = /^clients\/([a-z0-9-]{1,60})$/.exec(sousChemin)?.[1] || null;
+  const ecran = sousChemin === ''
+    ? 'vue'
+    : ['securite', 'signatures', 'documents', 'clients'].includes(sousChemin)
+      ? sousChemin
+      : sousChemin.startsWith('clients/')
+        ? 'client'
+        : 'fiche';
   const projetOuvert = ecran === 'fiche' ? donnees.projets.find((p) => p.slug === sousChemin) : null;
 
   // Thème appliqué aussi à <html> : fond du rebond de défilement et capture des View Transitions.
@@ -131,6 +141,15 @@ const TableauDeBord = () => {
     [naviguer],
   );
 
+  const retourClients = useCallback(
+    (e) => {
+      if (e && (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
+      e?.preventDefault();
+      naviguer(CHEMINS.clients);
+    },
+    [naviguer],
+  );
+
   const recommencer = useCallback(
     async (message = '') => {
       setDonnees(DONNEES_VIDES);
@@ -188,7 +207,7 @@ const TableauDeBord = () => {
 
   // Sources chargées à part, sans bloquer l'affichage, relues en changeant d'écran quand elles ont vieilli :
   // vérification en direct (l'API la garde 60 s) et activité GitHub (10 min).
-  const sourcesActives = etape === 'connecte' && ecran !== 'securite' && ecran !== 'signatures' && ecran !== 'documents';
+  const sourcesActives = etape === 'connecte' && ['vue', 'fiche'].includes(ecran);
   const disponibilite = useSource(appeler, '/disponibilite', { actif: sourcesActives, declencheur: ecran, fraicheurMs: 60_000, onSessionExpiree: sessionExpiree });
   const activite = useSource(appeler, '/activite', { actif: sourcesActives, declencheur: ecran, fraicheurMs: 10 * 60_000, onSessionExpiree: sessionExpiree });
   const builds = useSource(appeler, '/builds', { actif: sourcesActives, declencheur: ecran, fraicheurMs: 10 * 60_000, onSessionExpiree: sessionExpiree });
@@ -267,13 +286,6 @@ const TableauDeBord = () => {
     );
   };
 
-  /** Onglet « Alertes » de la barre mobile : défile jusqu'au panneau des alertes de la vue d'ensemble. */
-  const allerAuxAlertes = () => {
-    const defiler = () => document.getElementById('tdb-alertes')?.scrollIntoView({ behavior: mouvementReduit() ? 'auto' : 'smooth', block: 'start' });
-    if (ecran === 'vue') defiler();
-    else naviguer(CHEMINS.vue, { apres: defiler });
-  };
-
   if (etape === 'connecte' && generiqueSession.current === null) generiqueSession.current = ecran === 'vue' && !mouvementReduit();
   const generique = Boolean(generiqueSession.current);
 
@@ -284,7 +296,9 @@ const TableauDeBord = () => {
     return () => clearTimeout(minuteur);
   }, [generique, rideauFini]);
 
-  const titre = etape !== 'connecte' ? 'Connexion' : ecran === 'securite' ? 'Sécurité' : ecran === 'signatures' ? 'Signatures' : ecran === 'documents' ? 'Documents' : ecran === 'fiche' ? projetOuvert?.nom || 'Projet' : 'Vue d’ensemble';
+  const titre = etape !== 'connecte'
+    ? 'Connexion'
+    : { securite: 'Sécurité', signatures: 'Signatures', documents: 'Documents', clients: 'Clients', client: 'Client', fiche: projetOuvert?.nom || 'Projet' }[ecran] || 'Vue d’ensemble';
 
   return (
     <div className="tdb" data-tdb-theme={theme}>
@@ -327,8 +341,14 @@ const TableauDeBord = () => {
             )}
             {ecran === 'signatures' && <Signatures appeler={appeler} projets={donnees.projets} onCoffreChange={relireCoffre} onSessionExpiree={sessionExpiree} />}
             {ecran === 'documents' && <Documents appeler={appeler} coffre={coffre} projets={donnees.projets} onChangement={relireCoffre} onSessionExpiree={sessionExpiree} naviguer={naviguer} />}
+            {ecran === 'clients' && <Clients appeler={appeler} naviguer={naviguer} onSessionExpiree={sessionExpiree} />}
+            {ecran === 'client' && (
+              ficheClient
+                ? <FicheClient key={ficheClient} slug={ficheClient} appeler={appeler} naviguer={naviguer} onSessionExpiree={sessionExpiree} onRetour={retourClients} />
+                : <p className="tdb-vide tdb-vide--erreur" role="alert">Adresse de client invalide.</p>
+            )}
           </main>
-          <BarreMobile ecran={ecran} naviguer={naviguer} onAlertes={allerAuxAlertes} />
+          <BarreMobile ecran={ecran} naviguer={naviguer} />
         </>
       )}
     </div>

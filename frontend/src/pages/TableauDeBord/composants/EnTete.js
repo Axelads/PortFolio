@@ -53,13 +53,14 @@ export const EnTete = ({ ecran, preference, onTheme, onDeconnexion, naviguer, oc
         ['vue', 'Vue d’ensemble', CHEMINS.vue],
         ['documents', 'Documents', CHEMINS.documents],
         ['signatures', 'Signatures', CHEMINS.signatures],
+        ['clients', 'Clients', CHEMINS.clients],
         ['securite', 'Sécurité', CHEMINS.securite],
       ].map(([cle, libelle, chemin]) => (
         <a
           key={cle}
           href={chemin}
           onClick={lienInterne(naviguer, chemin)}
-          className={`tdb-onglet${ecran === cle ? ' tdb-onglet--actif' : ''}`}
+          className={`tdb-onglet${ecran === cle || (cle === 'clients' && ecran === 'client') ? ' tdb-onglet--actif' : ''}`}
           aria-current={ecran === cle ? 'page' : undefined}
         >
           {libelle}
@@ -77,8 +78,9 @@ export const EnTete = ({ ecran, preference, onTheme, onDeconnexion, naviguer, oc
   </header>
 );
 
-/** Barre d'onglets du bas, sur téléphone seulement (composant Figma « Barre mobile »). */
-export const BarreMobile = ({ ecran, naviguer, onAlertes }) => (
+/** Barre d'onglets du bas, sur téléphone seulement (composant Figma « Barre mobile »). « Clients » a pris la place
+ *  de l'ancien raccourci « Alertes » (05/12/2026) : les alertes restent en tête de l'accueil. */
+export const BarreMobile = ({ ecran, naviguer }) => (
   <nav className="tdb-barre" aria-label="Navigation">
     <a href={CHEMINS.vue} onClick={lienInterne(naviguer, CHEMINS.vue)} className={`tdb-barre__onglet${ecran === 'vue' ? ' tdb-barre__onglet--actif' : ''}`} aria-current={ecran === 'vue' ? 'page' : undefined}>
       <Icone nom="activite" taille={20} />
@@ -86,10 +88,10 @@ export const BarreMobile = ({ ecran, naviguer, onAlertes }) => (
       <span aria-hidden="true">Accueil</span>
       <span className="tdb-visuellement-cache">Vue d’ensemble</span>
     </a>
-    <button type="button" onClick={onAlertes} className="tdb-barre__onglet">
-      <Icone nom="cloche" taille={20} />
-      Alertes
-    </button>
+    <a href={CHEMINS.clients} onClick={lienInterne(naviguer, CHEMINS.clients)} className={`tdb-barre__onglet${ecran === 'clients' || ecran === 'client' ? ' tdb-barre__onglet--actif' : ''}`} aria-current={ecran === 'clients' ? 'page' : undefined}>
+      <Icone nom="utilisateurs" taille={20} />
+      Clients
+    </a>
     <a href={CHEMINS.documents} onClick={lienInterne(naviguer, CHEMINS.documents)} className={`tdb-barre__onglet${ecran === 'documents' ? ' tdb-barre__onglet--actif' : ''}`} aria-current={ecran === 'documents' ? 'page' : undefined}>
       <Icone nom="dossier" taille={20} />
       Documents
