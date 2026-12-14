@@ -371,7 +371,12 @@ const FicheClient = ({ slug, appeler, naviguer, onSessionExpiree, onRetour }) =>
           onFermer={fermer}
           onEnvoyer={async (corps) => {
             const r = await ecrire('/documents', corps);
-            if (!r.erreur) setMessage('Document ajouté à l’espace du client.');
+            if (!r.erreur) {
+              const sansEmail = (r.non_prevenus || []).map((n) => n.prenom);
+              setMessage(r.deja
+                ? 'Ce document était déjà dans l’espace : titre et détail mis à jour, sans nouvel e-mail.'
+                : `Document ajouté à l’espace.${r.prevenus?.length ? ` E-mail envoyé à ${joindre(r.prevenus)}.` : ''}${sansEmail.length ? ` Pas d’e-mail pour ${joindre(sansEmail)} (plafond atteint ou envoi en échec).` : ''}`);
+            }
             return r;
           }}
         />

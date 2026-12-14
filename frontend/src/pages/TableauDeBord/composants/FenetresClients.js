@@ -330,7 +330,7 @@ export const FenetreDocument = ({ projet, refsEspace, chargerCoffre, onEnvoyer, 
   }, [chargerCoffre, setErreur]);
   const soumettre = (e) => (choisi ? envoyer(e, { document: choisi }) : setErreur('Choisis un document.') || e.preventDefault());
   return (
-    <Fenetre titre="Ajouter depuis le coffre" sousTitre={`Le client de ${projet.nom} le verra dans « Documents » et pourra l’ouvrir. Le fichier reste dans ton coffre.`} onFermer={onFermer} large>
+    <Fenetre titre="Ajouter depuis le coffre" sousTitre={`Le client de ${projet.nom} le verra dans « Documents » et recevra un e-mail avec un lien direct. Le fichier reste dans ton coffre.`} onFermer={onFermer} large>
       <form className="tdb-fenetre__formulaire" onSubmit={soumettre} noValidate>
         {coffre === null && <p className="tdb-fenetre__texte" role="status">Lecture du coffre…</p>}
         {coffre?.length === 0 && !erreur && (
