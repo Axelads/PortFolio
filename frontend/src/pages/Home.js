@@ -7,6 +7,7 @@ import VideoCv from '../components/video/VideoCv';
 import DerniersArticles from '../components/Blog/DerniersArticles';
 import ClientsConfiance from '../components/Clients/ClientsConfiance';
 import SavoirFaire from '../components/SavoirFaire/SavoirFaire';
+import OutilSeo, { DEPOT_SEO } from '../components/OutilSeo/OutilSeo';
 
 // Données structurées de la vidéo de présentation (résultats vidéo Google)
 const VIDEO_LD = {
@@ -22,6 +23,21 @@ const VIDEO_LD = {
   creator: { '@type': 'Person', name: 'Axel Grégoire', url: 'https://axelgregoire.fr' },
 };
 
+// Le dépôt public d'outils SEO et GEO (section « Mes outils SEO et GEO, en accès libre »).
+const OUTIL_SEO_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'SEO-Axelads',
+  description: "Outils SEO et GEO mesurés, en français : accès des robots d'IA (robots.txt et pare-feu), citations dans Claude avec intervalle de confiance, mots-clés du secteur, Search Console, Matomo, IndexNow, présence locale. Plugin Claude Code et scripts Node.js.",
+  codeRepository: DEPOT_SEO,
+  programmingLanguage: 'JavaScript',
+  runtimePlatform: 'Node.js',
+  license: 'https://opensource.org/licenses/MIT',
+  inLanguage: 'fr',
+  isAccessibleForFree: true,
+  author: { '@type': 'Person', name: 'Axel Grégoire', url: 'https://axelgregoire.fr' },
+};
+
 const Home = () => {
   return (
     <div>
@@ -29,11 +45,12 @@ const Home = () => {
         title="Axel Grégoire, développeur web & mobile : sites et apps sur-mesure"
         description="Sites et applications sur-mesure, du design au déploiement : Next.js, React, React Native et Node.js. Freelance à Rougiers (Var), ouvert à un CDI."
         path="/"
-        jsonLd={VIDEO_LD}
+        jsonLd={[VIDEO_LD, OUTIL_SEO_LD]}
       />
       <HautDePage />
       <ClientsConfiance />
       <SavoirFaire />
+      <OutilSeo />
       <div className="informations">
         <div className="CardVideo">
           <VideoCv />

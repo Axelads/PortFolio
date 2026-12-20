@@ -4614,6 +4614,388 @@
     display: none;
   }
 }
+.outil-seo {
+  --os-nuit: #00334d;
+  --os-menthe: #8BC7B1;
+  --os-menthe-survol: #9fd3c0;
+  --os-blanc: #ffffff;
+  --os-texte: rgba(255, 255, 255, 0.84);
+  --os-ecran: #0b1b26;
+  --os-ecran-trait: rgba(139, 199, 177, 0.22);
+  --os-focus: #4a90e2;
+  --os-courbe: cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 40px) clamp(72px, 9vw, 128px);
+  font-family: var(--police-texte);
+}
+.outil-seo *,
+.outil-seo *::before,
+.outil-seo *::after {
+  box-sizing: border-box;
+}
+
+.outil-seo__carte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(28px, 5vw, 72px);
+  border-radius: 32px;
+  background-color: var(--os-nuit);
+  color: var(--os-texte);
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: 520px auto;
+  background-image: url("../images/trame/trame-sur-nuit.svg");
+}
+[data-theme=dark] .outil-seo__carte {
+  box-shadow: 0 0 0 1px rgba(139, 199, 177, 0.22);
+}
+@media (max-width: 920px) {
+  .outil-seo__carte {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.outil-seo__titre {
+  margin: 0 0 22px;
+  color: var(--os-blanc);
+  font-family: var(--police-titre);
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.outil-seo__mot {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  vertical-align: top;
+}
+.outil-seo__mot > span {
+  display: inline-block;
+}
+
+.outil-seo__chapo {
+  max-width: 54ch;
+  margin: 0 0 28px;
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.6;
+}
+
+.outil-seo__mesures {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 34px;
+  padding: 0;
+  list-style: none;
+}
+.outil-seo__mesures li {
+  position: relative;
+  padding-left: 30px;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.outil-seo__mesures li::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--os-menthe);
+}
+.outil-seo__mesures strong {
+  color: var(--os-blanc);
+  font-weight: 600;
+}
+
+.outil-seo__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  align-items: center;
+}
+
+.outil-seo__depot,
+.outil-seo__audit {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-family: var(--police-titre);
+  font-size: 1.08rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms var(--os-courbe), transform 160ms var(--os-courbe), color 160ms var(--os-courbe);
+}
+.outil-seo__depot:focus-visible,
+.outil-seo__audit:focus-visible {
+  outline: 3px solid var(--os-focus);
+  outline-offset: 3px;
+}
+
+.outil-seo__depot {
+  border: 0;
+  background: var(--os-menthe);
+  color: var(--os-nuit);
+}
+.outil-seo__depot span {
+  transition: transform 160ms var(--os-courbe);
+}
+
+.outil-seo__audit {
+  border: 2px solid rgba(139, 199, 177, 0.55);
+  background: transparent;
+  color: var(--os-blanc);
+}
+
+.outil-seo__terminal {
+  margin: 0;
+}
+
+.outil-seo__barre,
+.outil-seo__ecran {
+  background: var(--os-ecran);
+  box-shadow: 0 0 0 1px var(--os-ecran-trait);
+}
+
+.outil-seo__barre {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 16px 16px 0 0;
+  border-bottom: 1px solid var(--os-ecran-trait);
+}
+.outil-seo__barre span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+.outil-seo__barre p {
+  margin: 0 0 0 10px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.85rem;
+}
+
+.outil-seo__ecran {
+  display: grid;
+  gap: 16px;
+  padding: 22px clamp(16px, 2.4vw, 26px) 26px;
+  border-radius: 0 0 16px 16px;
+  font-family: "Fragment Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: clamp(0.8rem, 1.05vw, 0.92rem);
+  line-height: 1.75;
+}
+
+.outil-seo__installation {
+  display: grid;
+  gap: 6px;
+}
+
+.outil-seo__etiquette {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: var(--police-texte);
+  font-size: 0.85rem;
+}
+
+.outil-seo__commandes {
+  display: block;
+  min-width: 0;
+  color: #e8f4ef;
+  font: inherit;
+  background: none;
+}
+
+.outil-seo__ligne {
+  display: block;
+  padding-left: 2ch;
+  text-indent: -2ch;
+  white-space: pre-wrap;
+}
+
+.outil-seo__invite {
+  color: var(--os-menthe);
+}
+
+.outil-seo__sortie {
+  margin: 0;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.72);
+  list-style: none;
+}
+
+.outil-seo__coche {
+  color: var(--os-menthe);
+}
+
+.outil-seo__ligne--rapport {
+  margin-top: 6px;
+  color: var(--os-blanc);
+}
+
+.outil-seo__legende {
+  margin: 14px 4px 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.outil-seo__copier {
+  position: relative;
+  flex: none;
+}
+
+.outil-seo__bouton-copier {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: 1px solid var(--os-ecran-trait);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--os-menthe);
+  cursor: pointer;
+  transition: background-color 160ms var(--os-courbe);
+}
+.outil-seo__bouton-copier:focus-visible {
+  outline: 3px solid var(--os-focus);
+  outline-offset: 2px;
+}
+.outil-seo__bouton-copier[data-copie=echec] {
+  color: #ff9b8f;
+}
+
+.outil-seo__icone {
+  grid-area: 1/1;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 160ms var(--os-courbe), transform 220ms var(--os-courbe);
+}
+
+.outil-seo__icone--fait {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.outil-seo__bouton-copier[data-copie=ok] .outil-seo__icone--copier {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.outil-seo__bouton-copier[data-copie=ok] .outil-seo__icone--fait {
+  opacity: 1;
+  transform: none;
+}
+
+.outil-seo__bulle {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--os-menthe);
+  color: var(--os-nuit);
+  font-family: var(--police-texte);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms var(--os-courbe), transform 160ms var(--os-courbe);
+  transform: translateY(4px);
+}
+.outil-seo__bulle:not(:empty) {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .outil-seo__depot:hover {
+    background: var(--os-menthe-survol);
+    transform: translateY(-2px);
+  }
+  .outil-seo__depot:hover span {
+    transform: translateX(4px);
+  }
+  .outil-seo__audit:hover {
+    background: rgba(139, 199, 177, 0.14);
+    transform: translateY(-2px);
+  }
+  .outil-seo__bouton-copier:hover {
+    background: rgba(139, 199, 177, 0.14);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    .outil-seo__carte {
+      animation: outil-seo-monte linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .outil-seo__titre {
+      view-timeline: --outil-seo-titre;
+    }
+    .outil-seo__mot > span {
+      animation: outil-seo-mot linear both;
+      animation-timeline: --outil-seo-titre;
+      animation-range: entry calc(30% + var(--i) * 6%) entry calc(75% + var(--i) * 6%);
+    }
+    .outil-seo__mesures li,
+    .outil-seo__ecran .outil-seo__ligne {
+      animation: outil-seo-ligne linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 95%;
+    }
+  }
+}
+@keyframes outil-seo-monte {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.98);
+  }
+}
+@keyframes outil-seo-mot {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes outil-seo-ligne {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .outil-seo__depot,
+  .outil-seo__depot span,
+  .outil-seo__audit,
+  .outil-seo__bouton-copier,
+  .outil-seo__icone,
+  .outil-seo__bulle {
+    transition: opacity 160ms linear;
+  }
+}
 .ssr {
   max-width: 800px;
   margin: 0 auto;
