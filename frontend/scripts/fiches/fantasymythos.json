@@ -1,0 +1,29 @@
+{
+  "slug": "boutique-FantasyMythos",
+  "name": "FantasyMythos",
+  "date": "2026-12-22 00:00:00.000Z",
+  "completed": true,
+  "category": "site-web",
+  "liveUrl": "https://fantasymythos.fr",
+  "skillsUsed": [
+    "Next.js 16",
+    "React 19",
+    "JavaScript",
+    "Sass",
+    "PocketBase",
+    "API Gemini",
+    "sharp",
+    "Three.js / React Three Fiber",
+    "GSAP",
+    "TipTap",
+    "Stancer",
+    "PayPal",
+    "API Gelato",
+    "Nodemailer",
+    "Matomo",
+    "SEO / JSON-LD",
+    "o2switch / Node.js",
+    "API Meta (Instagram / Facebook)"
+  ],
+  "resume": "<h1>FantasyMythos — La boutique où ta photo devient un héros de jeu de rôle</h1><h2>Le projet :</h2><p>FantasyMythos est une boutique en ligne de <strong>dés, d'accessoires de jeu de rôle et de t-shirts imprimés à la demande</strong>, pensée pour les joueurs francophones. Sa promesse : « crée ton propre mythe ». L'univers est heroic-fantasy, en bleu nuit, or vieilli et cyan électrique, avec un thème clair « parchemin ». <strong>En ligne depuis le 22 décembre 2026</strong> sur <a href=\"https://fantasymythos.fr\">fantasymythos.fr</a>, avec 60 produits au catalogue. Le paiement ouvre bientôt.</p><h2>La signature, l'Atelier IA :</h2><p>Le client envoie une photo, choisit un à trois univers (sorcier d'anime, seigneur déchu, rôdeur des tavernes…) et reçoit un portrait par univers, fidèle à son visage, déjà posé sur un t-shirt. Tout se passe côté serveur, en deux étapes : une analyse du visage, puis la génération de l'image. Les bords se fondent dans le tissu, et les aperçus restent floutés jusqu'à la création du compte.</p><h3>Ce que comprend la boutique :</h3><ul><li><p><strong>Un dé à vingt faces en 3D</strong> dès l'accueil (Three.js), dont les faces montrent des créations de l'Atelier, et un logo animé qui se condense en étincelles.</p></li><li><p><strong>Un catalogue rangé pour les joueurs</strong> : les dés par matière et par type, une colonne de catégories sur ordinateur, une recherche et des fiches détaillées.</p></li><li><p><strong>La gravure du prénom</strong> sur le t-shirt : six typographies, six encres et un aperçu en direct, tracé en vectoriel pour que l'impression soit identique à l'écran.</p></li><li><p><strong>Une commande avec ou sans compte</strong>, à prix de livraison fixe. Le total est recalculé côté serveur, et seule la confirmation signée du prestataire valide un paiement.</p></li><li><p><strong>L'envoi automatique aux partenaires</strong> : impression en Europe par l'API Gelato, suivi des colis, et une reprise après panne qui n'imprime jamais deux fois.</p></li><li><p><strong>Un tableau de bord complet</strong> : produits, catégories, commandes, promotions, pages et statistiques de visite sans cookie.</p></li><li><p><strong>Un outil pour les réseaux sociaux</strong> qui compose les visuels à la charte et vérifie chaque publication avant l'envoi.</p></li></ul><h3>Côté technique :</h3><p>Next.js (App Router) en JavaScript, modules Sass, base PocketBase dédiée sur Koyeb, site hébergé chez o2switch. Pages rendues côté serveur, données structurées et plan du site déclaré à Google et Bing. La sécurité a été auditée avant la mise en ligne : règles de la base testées sans compte, politique de contenu bloquante, limites de débit et plafond quotidien sur l'Atelier.</p>"
+}
