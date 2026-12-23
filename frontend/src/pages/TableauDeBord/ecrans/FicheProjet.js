@@ -5,6 +5,7 @@ import { FormulaireDocument, ListeDocuments } from '../composants/Documents';
 import { ListeMembres, TotauxMembres, TraficSite, UsageProjet } from '../composants/DonneesPocketbase';
 import Frequentation from '../composants/Frequentation';
 import Icone from '../composants/Icone';
+import Reseaux from '../composants/Reseaux';
 import SiteJournaux from '../composants/SiteJournaux';
 import { Badge, BlocCommande, Bouton, LienConsole, LigneActivite, Onglets, Panneau, Pastille, SourceNonBranchee } from '../composants/elements';
 import { CHEMINS } from '../constantes';
@@ -439,6 +440,10 @@ const FicheProjet = ({ projet, couts, disponibilite, domaines, activite, builds,
   // trafic dans le résumé, mais aucun membre à lister (la demande répondait 404 à chaque ouverture de sa fiche).
   const membres = useSource(appeler, `/pocketbase/${projet?.slug}/membres`, { actif: moduleLu && Boolean(projet?.identifiants?.pocketbase), declencheur: projet?.slug, fraicheurMs: 2 * 60_000, onSessionExpiree });
 
+  // Réseaux sociaux du projet (comptes déclarés dans l'inventaire) : demandés à l'ouverture de la fiche seulement.
+  const avecReseaux = Boolean(projet?.identifiants?.reseaux?.length);
+  const reseaux = useSource(appeler, `/reseaux/${projet?.slug}`, { actif: avecReseaux, declencheur: projet?.slug, fraicheurMs: 15 * 60_000, onSessionExpiree });
+
   // Motion v2 : les panneaux hors de l'écran à l'ouverture jouent leur montée quand on les fait défiler (ou quand
   // un onglet mobile les affiche) ; ceux déjà visibles gardent leur entrée minutée.
   useEffect(() => {
@@ -600,6 +605,13 @@ const FicheProjet = ({ projet, couts, disponibilite, domaines, activite, builds,
               {sites === null && <p className="tdb-vide">Lecture des journaux du site…</p>}
               {sites === 'erreur' && <p className="tdb-vide tdb-vide--erreur">Journaux du site momentanément illisibles.</p>}
               {sitesLus && !donneesSite && <SourceNonBranchee>Visiteurs, pages vues et clics vers les stores s’afficheront quand l’accès aux journaux de l’hébergeur du site sera installé sur le serveur.</SourceNonBranchee>}
+            </Panneau>
+          )}
+          {avecReseaux && (
+            <Panneau titre="Réseaux sociaux" className="tdb-fiche__reseaux" i={2}>
+              {reseaux === null && <p className="tdb-vide">Lecture des réseaux…</p>}
+              {reseaux === 'erreur' && <p className="tdb-vide tdb-vide--erreur">Réseaux momentanément illisibles.</p>}
+              {reseaux && reseaux !== 'erreur' && <Reseaux comptes={reseaux.comptes} verifieLe={reseaux.verifieLe} />}
             </Panneau>
           )}
           {moduleLu && donneesPb.usage && (

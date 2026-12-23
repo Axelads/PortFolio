@@ -1,0 +1,79 @@
+// Réseaux sociaux d'un projet (panneau de la fiche) : vues, commentaires et partages. Tableaux de la fréquentation,
+// qui passent en fiches quand LEUR place manque (la colonne de la fiche, pas la largeur de l'écran).
+@use 'outils' as *;
+
+.tdb-reseaux {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tdb-espace-5);
+  container-type: inline-size;
+
+  &__lien {
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-color: var(--tdb-bordure-verre);
+    text-underline-offset: 3px;
+    transition: color var(--tdb-duree-rapide) var(--tdb-courbe-survol);
+    @include focus-visible;
+    @include survol {
+      color: var(--tdb-accent);
+    }
+  }
+  &__meta {
+    display: block;
+    margin-top: 2px;
+    color: var(--tdb-texte-2);
+  }
+  &__absence {
+    color: var(--tdb-texte-2);
+
+    &--erreur {
+      color: var(--tdb-panne);
+    }
+  }
+  // Même alignement à droite que les chiffres, sans dépendre de l'ordre des feuilles.
+  &__table &__absence {
+    text-align: right;
+  }
+}
+
+@container (width < 480px) {
+  // Deux classes : l'emporte sur l'alignement à droite des chiffres du tableau de fréquentation.
+  .tdb-reseaux .tdb-reseaux__table {
+    &,
+    tbody {
+      display: block;
+    }
+    thead {
+      display: none;
+    }
+    tbody tr {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--tdb-espace-2);
+      padding: var(--tdb-espace-3) 0;
+      border-bottom: 1px solid var(--tdb-bordure-discrete);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+    tbody th,
+    tbody td {
+      padding: 0;
+      border: 0;
+    }
+    tbody th,
+    .tdb-reseaux__absence {
+      grid-column: 1 / -1;
+    }
+    tbody td {
+      text-align: left;
+    }
+    td[data-libelle]::before {
+      content: attr(data-libelle);
+      display: block;
+      color: var(--tdb-texte-2);
+    }
+  }
+}
