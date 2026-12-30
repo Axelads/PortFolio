@@ -44,7 +44,8 @@ for (const f of images) {
 // `mfaId`, il faut ensuite un code à usage unique reçu par e-mail. Premier
 // passage sans PB_OTP : le code est demandé et les identifiants affichés ;
 // second passage avec PB_OTP=<code> PB_OTP_ID=<otpId> PB_MFA_ID=<mfaId>.
-const SUPER = `${PB}/api/collections/_superusers`;
+// PB_COLLECTION=users : compte ordinaire du portfolio, qui a le droit d'écrire les fiches, sans code par e-mail.
+const SUPER = `${PB}/api/collections/${process.env.PB_COLLECTION || "_superusers"}`;
 const json = (corps) => ({ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
 let token = null;
 const auth = await fetch(`${SUPER}/auth-with-password`, json({ identity: process.env.PB_ADMIN_EMAIL, password: process.env.PB_ADMIN_PASSWORD }));

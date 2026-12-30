@@ -1,0 +1,33 @@
+{
+  "slug": "site-vieux-cahier",
+  "name": "Vieux Cahier",
+  "date": "2026-12-30 00:00:00.000Z",
+  "completed": false,
+  "category": "site-web",
+  "liveUrl": "https://vieuxcahier.fr",
+  "skillsUsed": [
+    "Next.js 16",
+    "React 19",
+    "JavaScript",
+    "Sass",
+    "SQLite",
+    "API Claude",
+    "API Gemini",
+    "Nodemailer",
+    "Matomo",
+    "SEO / JSON-LD",
+    "o2switch / Node.js"
+  ],
+  "resume": "<h1>Vieux Cahier — Les recettes de famille écrites à la main deviennent un livre relié</h1><h2>Le projet :</h2><p>Dans beaucoup de familles, les recettes tiennent dans un cahier taché ou sur des feuilles volantes. Vieux Cahier en fait un livre : on photographie les pages, le site déchiffre l'écriture, on relit, et le livre relié arrive à la maison. <strong>En ligne depuis le 30 décembre 2026</strong> sur <a href=\"https://vieuxcahier.fr\">vieuxcahier.fr</a>. Les réservations sont ouvertes, sans rien payer ; la boutique ouvre vers le 15 janvier 2027.</p><h2>L'idée de départ :</h2><p>Le site ressemble à ce qu'il répare. Tout est posé sur une feuille à grands carreaux, avec sa marge rouge, ses trous de classeur et ses intercalaires de couleur en guise de menu. Jeanne, un personnage dessiné au stylo bille, annote les pages à l'encre rouge et guide le visiteur. Sur l'accueil, on fait glisser un curseur pour passer de la page manuscrite à la page du livre.</p><h3>Ce que comprend le site :</h3><ul><li><p><strong>Six habillages de livre</strong> (Citronnier, Écolier, Faïence, Torchon, Bistrot, Affiche), à essayer sur la même recette avant de choisir.</p></li><li><p><strong>La lecture de l'écriture manuscrite</strong> par l'API Claude, avec Gemini en relais. Une quantité douteuse est toujours signalée : rien ne s'imprime sans l'accord du client.</p></li><li><p><strong>Un décor qui suit la recette</strong> : les dessins de la page changent selon le plat et ses ingrédients.</p></li><li><p><strong>Un livre composé tout seul</strong> : sommaire en première page, recettes salées et sucrées séparées, pages numérotées.</p></li><li><p><strong>Une réservation en une adresse e-mail</strong>, confirmée d'un clic, sans compte ni mot de passe.</p></li><li><p><strong>Des pages pour les questions qu'on se pose vraiment</strong> : comment <a href=\"https://vieuxcahier.fr/cahier-de-recettes-manuscrit\">transformer un cahier de recettes manuscrit en livre</a>, l'offrir à sa grand-mère, ou lire les abréviations d'une vieille recette.</p></li></ul><h3>Côté technique :</h3><p>Next.js (App Router) en JavaScript, modules Sass, animations écrites sans bibliothèque. La base SQLite intégrée à Node évite un serveur de données séparé : le site, la base et les photos restent au même endroit, chez o2switch, en France. La mise en ligne bascule d'une version à l'autre sans coupure et sait revenir en arrière. Les visites se comptent sans cookie. Données structurées et plan du site déclarés à Google et à Bing.</p>",
+  "images": [
+    "vieuxcahier-00-partage.webp",
+    "vieuxcahier-01-accueil.webp",
+    "vieuxcahier-02-habillages.webp",
+    "vieuxcahier-03-gestes.webp",
+    "vieuxcahier-04-manuscrit.webp",
+    "vieuxcahier-05-cadeau.webp",
+    "vieuxcahier-06-blog.webp",
+    "vieuxcahier-07-reserver.webp",
+    "vieuxcahier-08-mobile.webp"
+  ]
+}

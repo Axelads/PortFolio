@@ -24,6 +24,7 @@ const SITES_ACCUEIL = [
   "site-harmovita",
   "site-honneure",
   "boutique-FantasyMythos",
+  "site-vieux-cahier",
   "site-vitrine-CleanProject",
   "RolistesUnis.fr",
   "site-ecommerce-epices",
