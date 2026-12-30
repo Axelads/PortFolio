@@ -255,7 +255,7 @@
     }
   }
 
-  // ── Mouvement réduit : pas de défilement, les sept plaques posées en grille ──
+  // ── Mouvement réduit : pas de défilement, les plaques posées en grille ──
   @media (prefers-reduced-motion: reduce) {
     .clients__voie {
       -webkit-mask-image: none;

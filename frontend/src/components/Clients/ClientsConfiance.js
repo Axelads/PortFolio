@@ -17,7 +17,7 @@ const TITRE = [
 ];
 
 // La piste contient deux moitiés identiques et glisse d'une moitié avant de reboucler.
-// Deux séries par moitié (14 plaques, ≈ 3 400 px sur ordinateur) : un écran de 2 560 px ne voit jamais de trou.
+// Deux séries par moitié (20 plaques, ≈ 4 770 px sur ordinateur) : un écran de 2 560 px ne voit jamais de trou.
 const SERIES_PAR_MOITIE = 2;
 // Allure de croisière, en pixels par seconde.
 const VITESSE = 38;

@@ -9,6 +9,8 @@ import lunello from '../../images/clients/lunello.webp';
 import saveurs from '../../images/clients/saveurs-du-marche.webp';
 import rune from '../../images/clients/rune.webp';
 import cleanProject from '../../images/clients/clean-project.webp';
+import fantasymythos from '../../images/clients/fantasymythos.webp';
+import vieuxCahier from '../../images/clients/vieux-cahier.webp';
 
 const CLIENTS = [
   { id: 'harmovita', nom: 'Harmovità', activite: 'Sophrologie et sonothérapie', logo: harmovita },
@@ -19,6 +21,8 @@ const CLIENTS = [
   { id: 'saveurs', nom: 'Saveurs du Marché', activite: 'Épices en ligne', logo: saveurs },
   { id: 'rune', nom: 'Rune', activite: 'Rolistes unis', logo: rune },
   { id: 'clean-project', nom: 'Clean-Project', activite: 'Lavage auto à domicile', logo: cleanProject },
+  { id: 'fantasymythos', nom: 'FantasyMythos', activite: 'Boutique de jeu de rôle', logo: fantasymythos },
+  { id: 'vieux-cahier', nom: 'Vieux Cahier', activite: 'Livres de recettes de famille', logo: vieuxCahier },
 ];
 
 export default CLIENTS;
