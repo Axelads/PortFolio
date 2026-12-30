@@ -1,0 +1,7 @@
+{
+  "name": "minifier-html",
+  "version": "6.1.0",
+  "private": true,
+  "description": "Remplace html-minifier-terser dans le build : aucune version corrigée de ce paquet n'existe (30/12/2026).",
+  "main": "index.js"
+}

@@ -15,5 +15,8 @@
     "pngjs": "^7.0.0",
     "potrace": "^2.1.8",
     "puppeteer": "^25.1.0"
+  },
+  "overrides": {
+    "phin": "^3.7.1"
   }
 }
