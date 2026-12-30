@@ -207,8 +207,9 @@ const BlocDe = ({ onDevis }) => (
     <div className="savoir-bloc__texte">
       <h3 id="savoir-de">Une boutique de jeux&nbsp;: un dé à vingt faces en vitrine</h3>
       <p>
-        FantasyMythos vend des jeux de rôle et des t-shirts créés à partir de photos. La boutique s'ouvre sur un dé
-        dont les faces montrent les créations de l'Atelier&nbsp;: le produit et l'univers dans un seul objet.
+        FantasyMythos vend des dés, des accessoires de jeu de rôle et des t-shirts créés à partir de photos. La
+        boutique s'ouvre sur un dé dont les faces montrent les créations de l'Atelier&nbsp;: le produit et
+        l'univers dans un seul objet.
       </p>
       <p className="savoir-bloc__comment">
         Un icosaèdre aux arêtes dorées, un cœur lumineux qui respire, et un éclairage de studio calculé au
